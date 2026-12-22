@@ -12,6 +12,17 @@
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
 
+from abc import ABC, abstractmethod
+class ComposantVentes(ABC):
+    @abstractmethod
+    def ventes_totales(self) -> float:
+        pass
+
+    @abstractmethod
+    def nombre_transactions(self) -> int:
+        pass
+
+
 _ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
 
@@ -38,7 +49,7 @@ class Employe:
     def __init__(self, nom: str):
         self._nom = nom
 
-    @property
+    @property 
     def nom(self) -> str:
         return self._nom
 
